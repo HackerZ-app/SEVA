@@ -1,4 +1,6 @@
-# SEVA — Voice-First Welfare Navigator & Anti-Middleman Form Co-Pilot
+# SEVA — Spoken Eligibility & Verification Assistant
+
+ Voice-First Welfare Navigator & Anti-Middleman Form Co-Pilot
 
 SEVA helps citizens navigate Indian central and state welfare schemes in **Telugu** and **Hindi** (with English subtitles) through a guided flow:
 
