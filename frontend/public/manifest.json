@@ -1,0 +1,18 @@
+{
+  "name": "SEVA — Welfare Navigator",
+  "short_name": "SEVA",
+  "description": "Voice-First Welfare Navigator & Anti-Middleman Form Co-Pilot",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

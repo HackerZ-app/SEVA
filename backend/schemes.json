@@ -1,0 +1,233 @@
+[
+  {
+    "id": "nsap_ignwps",
+    "level": "Central",
+    "name_en": "NSAP Indira Gandhi National Widow Pension (IGNWPS)",
+    "name_te": "ఇందిరా గాంధీ జాతీయ వితంతు పింఛను పథకం (NSAP)",
+    "name_hi": "इंदिरा गांधी राष्ट्रीय विधवा पेंशन योजना (NSAP)",
+    "eligibility_rules": {
+      "gender": ["female"],
+      "marital_status": ["widow"],
+      "min_age": 40,
+      "max_age": 79,
+      "ration_card_type": ["bpl", "aay", "white", "pink", "any_bpl"]
+    },
+    "required_documents": [
+      {
+        "id": "husband_death_cert",
+        "label_en": "Husband's Death Certificate",
+        "label_te": "భర్త మరణ ధృవీకరణ పత్రం",
+        "label_hi": "पति का मृत्यु प्रमाण पत्र"
+      },
+      {
+        "id": "bpl_ration_card",
+        "label_en": "BPL / White Ration Card",
+        "label_te": "BPL / తెల్ల రేషన్ కార్డు",
+        "label_hi": "बीपीएल / राशन कार्ड"
+      },
+      {
+        "id": "age_proof_id",
+        "label_en": "Age Proof & Identity Card (masked)",
+        "label_te": "వయస్సు నిర్ధారణ మరియు గుర్తింపు కార్డు",
+        "label_hi": "आयु प्रमाण और पहचान पत्र"
+      },
+      {
+        "id": "bank_passbook",
+        "label_en": "Active DBT-Linked Bank Passbook",
+        "label_te": "యాక్టివ్ DBT బ్యాంక్ పాస్‌బుక్",
+        "label_hi": "सक्रिय डीबीटी बैंक पासबुक"
+      }
+    ],
+    "common_rejection_checks": [
+      {
+        "code": "NAME_SPELLING_MISMATCH",
+        "title_en": "Name spelling mismatch across Death Certificate, Ration Card & Bank Passbook",
+        "title_te": "మరణ ధృవీకరణ పత్రం, రేషన్ కార్డు మరియు బ్యాంక్ పాస్‌బుక్‌లో పేరు స్పెల్లింగ్ తేడా",
+        "title_hi": "मृत्यु प्रमाण पत्र, राशन कार्ड और बैंक पासबुक में नाम की वर्तनी में अंतर",
+        "fix_en": "Verify exact initials and surname match before submitting; get a gazette/affidavit correction if mismatched."
+      },
+      {
+        "code": "DORMANT_BANK_ACCOUNT",
+        "title_en": "Dormant bank account or Aadhaar-DBT seeding inactive",
+        "title_te": "బ్యాంక్ ఖాతా నిష్క్రియంగా ఉండటం లేదా DBT లింక్ కాకపోవడం",
+        "title_hi": "निष्क्रिय बैंक खाता या डीबीटी सीडिंग सक्रिय न होना",
+        "fix_en": "Complete one small deposit/withdrawal and confirm NPCI/DBT mapper status at your bank branch."
+      },
+      {
+        "code": "MISSING_DEATH_CERT",
+        "title_en": "Unregistered or handwritten death certificate",
+        "title_te": "నమోదు కాని లేదా చేతితో రాసిన మరణ ధృవీకరణ పత్రం",
+        "title_hi": "अपंजीकृत या हस्तलिखित मृत्यु प्रमाण पत्र",
+        "fix_en": "Use only the digitally signed municipal/panchayat death certificate."
+      }
+    ],
+    "official_portal_url": "https://nsap.nic.in/",
+    "self_service_fee": 0,
+    "csc_capped_fee_note": "Self-service is ₹0. Authorized CSC / Grama Sachivalayam / MeeSeva assisted submission is capped at ₹30–₹50; never pay middlemen extra."
+  },
+  {
+    "id": "pm_kisan",
+    "level": "Central",
+    "name_en": "PM-KISAN Samman Nidhi",
+    "name_te": "పీఎం-కిసాన్ సమ్మాన్ నిధి",
+    "name_hi": "पीएम-किसान सम्मान निधि",
+    "eligibility_rules": {
+      "occupation": ["farmer", "agriculture"],
+      "min_age": 18
+    },
+    "required_documents": [
+      {
+        "id": "land_ror",
+        "label_en": "Land Ownership Record (RoR / Pattadar Passbook / Khatauni)",
+        "label_te": "భూమి పట్టాదారు పాస్‌బుక్ / అడంగల్",
+        "label_hi": "भूमि स्वामित्व रिकॉर्ड (खतौनी / भू-अभिलेख)"
+      },
+      {
+        "id": "bank_passbook",
+        "label_en": "Active DBT-Linked Bank Account",
+        "label_te": "యాక్టివ్ DBT బ్యాంక్ ఖాతా",
+        "label_hi": "सक्रिय डीबीटी बैंक खाता"
+      },
+      {
+        "id": "ekyc_id",
+        "label_en": "Identity Card for e-KYC",
+        "label_te": "e-KYC కోసం గుర్తింపు కార్డు",
+        "label_hi": "ई-केवाईसी के लिए पहचान पत्र"
+      }
+    ],
+    "common_rejection_checks": [
+      {
+        "code": "EKYC_PENDING",
+        "title_en": "PM-KISAN e-KYC not completed",
+        "title_te": "PM-KISAN e-KYC పూర్తి కాకపోవడం",
+        "title_hi": "पीएम-किसान ई-केवाईसी पूरा न होना",
+        "fix_en": "Complete OTP or biometric e-KYC on pmkisan.gov.in or at a CSC."
+      },
+      {
+        "code": "LAND_SEEDING_NO",
+        "title_en": "Land seeding status showing 'No' in revenue records",
+        "title_te": "రెవెన్యూ రికార్డులలో ల్యాండ్ సీడింగ్ 'No' అని ఉండటం",
+        "title_hi": "राजस्व रिकॉर्ड में लैंड सीडिंग 'No' दिखना",
+        "fix_en": "Submit updated Pattadar Passbook/Khatauni to the Mandal Revenue / Patwari office."
+      },
+      {
+        "code": "DORMANT_BANK_ACCOUNT",
+        "title_en": "Bank account not seeded with NPCI/DBT",
+        "title_te": "బ్యాంక్ ఖాతా NPCI/DBT తో లింక్ కాకపోవడం",
+        "title_hi": "बैंक खाता एनपीसीआई/डीबीटी से लिंक न होना",
+        "fix_en": "Enable DBT seeding at your bank branch."
+      }
+    ],
+    "official_portal_url": "https://pmkisan.gov.in/",
+    "self_service_fee": 0,
+    "csc_capped_fee_note": "Self-service is ₹0. Official CSC biometric e-KYC / registration fee is capped at ₹15."
+  },
+  {
+    "id": "pm_jay",
+    "level": "Central",
+    "name_en": "Ayushman Bharat (PM-JAY)",
+    "name_te": "ఆయుష్మాన్ భారత్ (PM-JAY)",
+    "name_hi": "आयुष्मान भारत (PM-JAY)",
+    "eligibility_rules": {
+      "ration_card_type": ["bpl", "aay", "white", "pink", "any_bpl"]
+    },
+    "required_documents": [
+      {
+        "id": "bpl_ration_card",
+        "label_en": "Family Ration Card (BPL / AAY / White)",
+        "label_te": "కుటుంబ రేషన్ కార్డు (BPL / AAY / తెల్ల కార్డు)",
+        "label_hi": "परिवार राशन कार्ड (बीपीएल / अंत्योदय)"
+      },
+      {
+        "id": "family_id_proof",
+        "label_en": "Head & Member Identity Proof",
+        "label_te": "కుటుంబ సభ్యుల గుర్తింపు పత్రం",
+        "label_hi": "परिवार के सदस्यों का पहचान पत्र"
+      }
+    ],
+    "common_rejection_checks": [
+      {
+        "code": "NAME_SPELLING_MISMATCH",
+        "title_en": "Member name mismatch between Ration Card and Identity Card",
+        "title_te": "రేషన్ కార్డు మరియు గుర్తింపు కార్డులో పేరు తేడా",
+        "title_hi": "राशन कार्ड और पहचान पत्र में नाम का मिलान न होना",
+        "fix_en": "Match spelling on Ration Card before generating the Ayushman Card."
+      },
+      {
+        "code": "MEMBER_NOT_LINKED",
+        "title_en": "Family member missing from updated Ration Card / SECC list",
+        "title_te": "రేషన్ కార్డులో కుటుంబ సభ్యుని పేరు లేకపోవడం",
+        "title_hi": "राशन कार्ड में परिवार के सदस्य का नाम न जुड़ा होना",
+        "fix_en": "Add missing family members to the Ration Card first."
+      }
+    ],
+    "official_portal_url": "https://beneficiary.nha.gov.in/",
+    "self_service_fee": 0,
+    "csc_capped_fee_note": "Self-service via Ayushman App / portal is ₹0. Official Ayushman Card PVC print at CSC is capped at ₹30."
+  },
+  {
+    "id": "ap_talliki_vandanam",
+    "level": "Andhra Pradesh",
+    "name_en": "AP Talliki Vandanam / State Education Support",
+    "name_te": "ఏపీ తల్లికి వందనం / రాష్ట్ర విద్యా సహాయం",
+    "name_hi": "एपी तल्लिकी वंदनम / राज्य शिक्षा सहायता",
+    "eligibility_rules": {
+      "state": ["andhra pradesh", "ap"],
+      "gender": ["female"],
+      "min_school_children": 1,
+      "ration_card_type": ["bpl", "aay", "white", "rice_card", "any_bpl"]
+    },
+    "required_documents": [
+      {
+        "id": "rice_ration_card",
+        "label_en": "AP Rice Card / White Ration Card",
+        "label_te": "ఏపీ రైస్ కార్డు / తెల్ల రేషన్ కార్డు",
+        "label_hi": "आंध्र प्रदेश राइस / राशन कार्ड"
+      },
+      {
+        "id": "school_bonafide",
+        "label_en": "School Bonafide & 75% Attendance Certificate",
+        "label_te": "పాఠశాల బోనఫైడ్ మరియు 75% హాజరు పత్రం",
+        "label_hi": "स्कूल बोनाफाइड और 75% उपस्थिति प्रमाण पत्र"
+      },
+      {
+        "id": "mother_bank_passbook",
+        "label_en": "Mother's Active DBT-Linked Bank Passbook",
+        "label_te": "తల్లి యొక్క యాక్టివ్ DBT బ్యాంక్ పాస్‌బుక్",
+        "label_hi": "माता की सक्रिय डीबीटी बैंक पासबुक"
+      },
+      {
+        "id": "income_caste_cert",
+        "label_en": "Valid Income Certificate (if requested during e-KYC)",
+        "label_te": "ఆదాయ ధృవీకరణ పత్రం",
+        "label_hi": "आय प्रमाण पत्र"
+      }
+    ],
+    "common_rejection_checks": [
+      {
+        "code": "LOW_ATTENDANCE",
+        "title_en": "School attendance below 75% in UDISE / Child Info portal",
+        "title_te": "పాఠశాల హాజరు 75% కంటే తక్కువగా ఉండటం",
+        "title_hi": "स्कूल में उपस्थिति 75% से कम होना",
+        "fix_en": "Confirm with the school headmaster that attendance is updated on the state portal."
+      },
+      {
+        "code": "DORMANT_BANK_ACCOUNT",
+        "title_en": "Mother's bank account inactive or not NPCI-mapped",
+        "title_te": "తల్లి బ్యాంక్ ఖాతా నిష్క్రియంగా ఉండటం లేదా NPCI లింక్ లేకపోవడం",
+        "title_hi": "माता का बैंक खाता निष्क्रिय या एनपीसीआई से लिंक न होना",
+        "fix_en": "Verify NPCI mapping at the bank or Grama/Ward Sachivalayam."
+      },
+      {
+        "code": "MISSING_INCOME_CERT",
+        "title_en": "Expired income certificate or household electricity usage mismatch",
+        "title_te": "గడువు ముగిసిన ఆదాయ ధృవీకరణ పత్రం",
+        "title_hi": "आय प्रमाण पत्र की अवधि समाप्त होना",
+        "fix_en": "Renew income certificate at Grama/Ward Sachivalayam if flagged."
+      }
+    ],
+    "official_portal_url": "https://gsws-nbm.ap.gov.in/",
+    "self_service_fee": 0,
+    "csc_capped_fee_note": "Self-service & Grama/Ward Sachivalayam e-KYC is ₹0. Do not pay middlemen for 'guaranteed approval'."
+  }
+]
