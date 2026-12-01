@@ -116,6 +116,8 @@ export default function App() {
 
   const handleWipeSession = async () => {
     if (!sessionId) return;
+    voice.stopListening();
+    voice.stopSpeaking();
     setIsWiping(true);
     try {
       await wipeSession(sessionId);

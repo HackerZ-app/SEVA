@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import io
 from typing import Any, Literal
 
-from fastapi import FastAPI, HTTPException, Response, WebSocket
+from fastapi import FastAPI, HTTPException, Query, Response, WebSocket
 from fastapi.middleware.cors import CORSMiddleware
+from gtts import gTTS
 from pydantic import BaseModel, Field
 
 from backend.engine import SCHEMES_BY_ID, get_initial_prompt, process_turn
@@ -82,6 +84,30 @@ def capabilities() -> dict[str, Any]:
 def samples() -> dict[str, Any]:
     """Return realistic Telugu and Hindi sample voice scenarios."""
     return {"samples": SAMPLE_SCENARIOS}
+
+
+@app.get("/api/tts")
+def text_to_speech(
+    text: str = Query(..., min_length=1, max_length=1000),
+    lang: str = Query("te", min_length=2, max_length=10),
+) -> Response:
+    """Generate MP3 speech fallback when browser lacks native te-IN/hi-IN TTS voices."""
+    short_lang = lang.strip().lower()[:2]
+    if short_lang not in ("te", "hi"):
+        raise HTTPException(status_code=422, detail="Unsupported language; use 'te' or 'hi'")
+    try:
+        buf = io.BytesIO()
+        gTTS(text=text, lang=short_lang).write_to_fp(buf)
+        return Response(
+            content=buf.getvalue(),
+            media_type="audio/mpeg",
+            headers={"Cache-Control": "public, max-age=86400"},
+        )
+    except Exception as exc:
+        raise HTTPException(
+            status_code=502,
+            detail=f"TTS synthesis unavailable: {exc}",
+        ) from exc
 
 
 @app.post("/api/session/start")

@@ -5,12 +5,33 @@ const LANG_LOCALE = {
   hi: "hi-IN",
 };
 
+function findMatchingVoice(targetLang) {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+    return null;
+  }
+  const voices = window.speechSynthesis.getVoices?.() || [];
+  const normalizedLang = (targetLang || "te").toLowerCase();
+  const normalizedLocale = (LANG_LOCALE[normalizedLang] || "te-IN").toLowerCase();
+
+  return (
+    voices.find((v) => {
+      const vLang = (v.lang || "").toLowerCase().replace("_", "-");
+      return vLang === normalizedLocale;
+    }) ||
+    voices.find((v) => {
+      const vLang = (v.lang || "").toLowerCase().replace("_", "-");
+      return vLang === normalizedLang || vLang.startsWith(`${normalizedLang}-`);
+    }) ||
+    null
+  );
+}
+
 /**
  * Voice & Audio hook supporting:
  * - Wispr Flow WebSocket streaming (/api/stt/ws) when active
  * - Browser Web Speech API (SpeechRecognition) in keyless mode
  * - Graceful fallback to sample scenarios / text input if mic or STT is unavailable
- * - Localized TTS readback via window.speechSynthesis with Mute / Replay controls
+ * - Localized TTS readback via window.speechSynthesis with /api/tts MP3 fallback
  */
 export function useVoice({ language, capabilities, onFinalTranscript }) {
   const [isListening, setIsListening] = useState(false);
@@ -23,12 +44,50 @@ export function useVoice({ language, capabilities, onFinalTranscript }) {
   const wsRef = useRef(null);
   const mediaRecorderRef = useRef(null);
   const streamRef = useRef(null);
+  const audioRef = useRef(null);
+  const speechTokenRef = useRef(0);
 
   const wisprActive = capabilities?.wispr_flow === "active";
 
+  useEffect(() => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    const warmUpVoices = () => {
+      try {
+        window.speechSynthesis.getVoices();
+      } catch {
+        // ignore
+      }
+    };
+    warmUpVoices();
+    if (typeof window.speechSynthesis.addEventListener === "function") {
+      window.speechSynthesis.addEventListener("voiceschanged", warmUpVoices);
+      return () => {
+        window.speechSynthesis.removeEventListener("voiceschanged", warmUpVoices);
+      };
+    }
+  }, []);
+
   const stopSpeaking = useCallback(() => {
+    speechTokenRef.current += 1;
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // ignore
+      }
+    }
+    if (audioRef.current) {
+      const audio = audioRef.current;
+      audioRef.current = null;
+      try {
+        audio.onplay = null;
+        audio.onended = null;
+        audio.onerror = null;
+        audio.pause();
+        audio.currentTime = 0;
+      } catch {
+        // ignore
+      }
     }
     setIsSpeaking(false);
   }, []);
@@ -36,22 +95,65 @@ export function useVoice({ language, capabilities, onFinalTranscript }) {
   const speak = useCallback(
     (text, langOverride) => {
       if (!text || isMuted) return;
-      if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+      if (typeof window === "undefined") return;
+
+      stopSpeaking();
+      const token = speechTokenRef.current;
+      const lang = langOverride || language || "te";
+      const matchingVoice = findMatchingVoice(lang);
+
+      if (matchingVoice && "speechSynthesis" in window) {
+        try {
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.voice = matchingVoice;
+          utterance.lang = matchingVoice.lang || LANG_LOCALE[lang] || "te-IN";
+          utterance.rate = 0.96;
+          utterance.onstart = () => {
+            if (speechTokenRef.current === token) setIsSpeaking(true);
+          };
+          utterance.onend = () => {
+            if (speechTokenRef.current === token) setIsSpeaking(false);
+          };
+          utterance.onerror = () => {
+            if (speechTokenRef.current === token) setIsSpeaking(false);
+          };
+          window.speechSynthesis.speak(utterance);
+          return;
+        } catch {
+          if (speechTokenRef.current === token) setIsSpeaking(false);
+        }
+      }
+
+      if (typeof Audio === "undefined") return;
       try {
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        const targetLang = langOverride || language || "te";
-        utterance.lang = LANG_LOCALE[targetLang] || "te-IN";
-        utterance.rate = 0.96;
-        utterance.onstart = () => setIsSpeaking(true);
-        utterance.onend = () => setIsSpeaking(false);
-        utterance.onerror = () => setIsSpeaking(false);
-        window.speechSynthesis.speak(utterance);
+        const audio = new Audio(
+          `/api/tts?lang=${encodeURIComponent(lang)}&text=${encodeURIComponent(text)}`
+        );
+        audioRef.current = audio;
+        audio.onplay = () => {
+          if (speechTokenRef.current === token) setIsSpeaking(true);
+        };
+        audio.onended = () => {
+          if (audioRef.current === audio) audioRef.current = null;
+          if (speechTokenRef.current === token) setIsSpeaking(false);
+        };
+        audio.onerror = () => {
+          if (audioRef.current === audio) audioRef.current = null;
+          if (speechTokenRef.current === token) setIsSpeaking(false);
+        };
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {
+            if (audioRef.current === audio) audioRef.current = null;
+            if (speechTokenRef.current === token) setIsSpeaking(false);
+          });
+        }
       } catch {
-        setIsSpeaking(false);
+        audioRef.current = null;
+        if (speechTokenRef.current === token) setIsSpeaking(false);
       }
     },
-    [isMuted, language]
+    [isMuted, language, stopSpeaking]
   );
 
   const toggleMute = useCallback(() => {
